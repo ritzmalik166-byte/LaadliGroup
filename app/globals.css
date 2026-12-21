@@ -594,12 +594,12 @@ html:not(.js) .loader { display: none; }
 .js [data-split].is-in .w > span { transform: none; }
 
 /* ── Marquee band ── */
-.band { overflow: hidden; padding-block: 18px; background: var(--navy-deep); border-block: 1px solid rgba(224, 169, 59, .22); }
+/* .band { overflow: hidden; padding-block: 18px; background: var(--navy-deep); border-block: 1px solid rgba(224, 169, 59, .22); }
 .band__track { display: flex; width: max-content; animation: marquee 44s linear infinite; }
 .band p { display: flex; flex-shrink: 0; }
 .band span { display: inline-flex; align-items: center; gap: 30px; padding-right: 30px; font-family: var(--display); font-size: 13px; letter-spacing: .34em; text-transform: uppercase; white-space: nowrap; color: rgba(246, 239, 226, .82); }
 .band i { width: 6px; height: 6px; rotate: 45deg; background: var(--gold); }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee { to { transform: translateX(-50%); } } */
 
 /* ── Story extras ── */
 .stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }

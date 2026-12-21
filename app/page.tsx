@@ -20,15 +20,7 @@ export default function HomePage() {
         {/* 01 Hero: type-as-window intro, then the film */}
         <Hero />
 
-        <div className="band" aria-hidden="true">
-          <div className="band__track">
-            {[0, 1].map((k) => (
-              <p key={k}>
-                {["Where dreams come home", "Radhe Radhe", "Homes in Vrindavan", "Jai Shri Krishna", "Rooted in Braj", "Shri Radhe"].map((t) => <span key={t}>{t}<i /></span>)}
-              </p>
-            ))}
-          </div>
-        </div>
+      
 
         {/* 02 Story */}
         <section className="story" id="story">
