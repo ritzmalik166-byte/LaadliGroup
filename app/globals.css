@@ -602,7 +602,9 @@ html:not(.js) .loader { display: none; }
 @keyframes marquee { to { transform: translateX(-50%); } } */
 
 /* ── Story extras ── */
-.stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 32px !important; }
+.stats dd { font-weight: 700 !important; }
+.stats dt { font-weight: 600 !important; }
 
 /* ── Split rows (ethos, project pages) ── */
 .ethos { padding-bottom: clamp(72px, 10.4vw, 150px); }
