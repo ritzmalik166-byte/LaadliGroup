@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { icon, photo, projectTiles } from "@/lib/site";
+import { photo, projectTiles } from "@/lib/site";
 import { projects } from "@/lib/projects";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -19,24 +19,29 @@ export default function Projects() {
           </p>
         </div>
 
-        <ol className="pj-list">
+        <ol className="pj-stack">
           {projects.map((p, i) => (
-            <li key={p.slug} className={`pj${i % 2 ? " pj--flip" : ""}`}>
-              <Link className="pj__media" href={`/projects/${p.slug}/`} data-reveal="clip" aria-label={`View ${p.name}`}>
-                <img src={photo(p.image)} loading="lazy" alt={`${p.name}, ${p.location}`} data-parallax="0.08" />
-                <span className="pj__status">{p.status ?? p.detail?.keyFacts.find((f) => f.label === "Status")?.value ?? p.category}</span>
+            <li key={p.slug} className="pj-card" style={{ "--n": i } as React.CSSProperties}>
+              <Link className="pj-card__inner" href={`/projects/${p.slug}/`} aria-label={`View ${p.name}`}>
+                <img className="pj-card__img" src={photo(p.image)} loading="lazy" alt={`${p.name}, ${p.location}`} />
+                <span className="pj-card__shade" aria-hidden="true" />
+                <span className="pj-card__top">
+                  <span className="pj-card__num">{num(i)} <small>/ {num(projects.length - 1)}</small></span>
+                  <span className="pj__status">{p.status ?? p.detail?.keyFacts.find((f) => f.label === "Status")?.value ?? p.category}</span>
+                </span>
+                <span className="pj-card__body">
+                  {p.devanagari && <span className="pj-card__hi" lang="hi">{p.devanagari}</span>}
+                  <span className="pj-card__name">{p.name}</span>
+                  <span className="pj-card__meta">{p.category}{"  ·  "}{p.location}</span>
+                  <span className="pj-card__sum">{p.summary}</span>
+                  <span className="pj-card__row">
+                    <ul className="pj-card__facts">{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+                    <span className="pj-card__cta">
+                      {p.status === "Coming Soon" ? "Register interest" : "View project"} <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
+                </span>
               </Link>
-              <div className="pj__body">
-                <span className="pj__num" data-reveal>{num(i)}<i /></span>
-                {p.devanagari && <p className="pj__hi" lang="hi" data-reveal>{p.devanagari}</p>}
-                <h3 className="pj__name" data-split>{p.name}</h3>
-                <p className="pj__meta" data-reveal>{p.category}{"  ·  "}{p.location}</p>
-                <p className="pj__sum" data-reveal>{p.summary}</p>
-                <ul className="chips" data-reveal>{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-                <Link className="link link--sm" href={`/projects/${p.slug}/`} data-reveal>
-                  {p.status === "Coming Soon" ? "Register interest" : "View project"} <img src={icon("arrow-right-teal")} width={16} height={16} alt="" />
-                </Link>
-              </div>
             </li>
           ))}
         </ol>
