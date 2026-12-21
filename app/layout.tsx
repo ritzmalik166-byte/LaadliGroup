@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Loader from "@/components/Loader";
 import Motion from "@/components/Motion";
+import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Loader />
         {children}
         <Motion />
+        <SmoothScroll />
       </body>
     </html>
   );

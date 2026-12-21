@@ -914,3 +914,16 @@ iframe.map__canvas { width: 100%; height: 100%; border: 0; display: block; }
 .connect .places li.is-active { padding-left: 10px; background: rgba(255, 255, 255, .04); }
 .connect .places li.is-active .places__name { color: #fff; }
 .map--real .map__canvas { transition: opacity .3s; }
+
+/* ── Responsive polish ── */
+/* Headings stay semibold even where a section set a lighter weight */
+h1, h2, h3, .h2, .statement, .why__title, .pj__name { font-weight: 600 !important; }
+/* Tablet/phone: map comes first and uses the full column width */
+@media (max-width: 1023px) {
+  .map--real { order: -1; max-width: none; width: 100%; aspect-ratio: 4 / 3; justify-self: stretch; }
+}
+@media (max-width: 767px) { .map--real { aspect-ratio: 1 / 1; } }
+/* Never allow sideways scrolling on small screens */
+html, body { max-width: 100%; overflow-x: clip; }
+/* Comfortable tap targets on touch screens */
+@media (pointer: coarse) { .pills button, .sq, .link { min-height: 44px; } }
