@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Peacock eye linework" clip-path="url(#clip0_0_123)">
+<mask id="stroke0_0_123" fill="white">
+<path d="M900 600C900 931.371 698.528 1200 450 1200C201.472 1200 0 931.371 0 600C0 268.629 201.472 0 450 0C698.528 0 900 268.629 900 600Z"/>
+</mask>
+<ellipse id="Ellipse" cx="450" cy="600" rx="450" ry="600" stroke-width="2" stroke="#E0A93B" stroke-opacity="0.112" mask="url(#stroke0_0_123)"/>
+<mask id="stroke1_0_123" fill="white">
+<path d="M800 631.2C800 890.774 643.3 1101.2 450 1101.2C256.7 1101.2 100 890.774 100 631.2C100 371.626 256.7 161.2 450 161.2C643.3 161.2 800 371.626 800 631.2Z"/>
+</mask>
+<ellipse id="Ellipse_2" cx="450" cy="631.2" rx="350" ry="470" stroke-width="2" stroke="#E0A93B" stroke-opacity="0.084" mask="url(#stroke1_0_123)"/>
+<mask id="stroke2_0_123" fill="white">
+<path d="M700 662.4C700 850.177 588.071 1002.4 450 1002.4C311.929 1002.4 200 850.177 200 662.4C200 474.623 311.929 322.4 450 322.4C588.071 322.4 700 474.623 700 662.4Z"/>
+</mask>
+<ellipse id="Ellipse_3" cx="450" cy="662.4" rx="250" ry="340" stroke-width="2" stroke="#E0A93B" stroke-opacity="0.07" mask="url(#stroke2_0_123)"/>
+<mask id="stroke3_0_123" fill="white">
+<path d="M600 693.6C600 809.58 532.843 903.6 450 903.6C367.157 903.6 300 809.58 300 693.6C300 577.62 367.157 483.6 450 483.6C532.843 483.6 600 577.62 600 693.6Z"/>
+</mask>
+<ellipse id="Ellipse_4" cx="450" cy="693.6" rx="150" ry="210" stroke-width="2" stroke="#E0A93B" stroke-opacity="0.056" mask="url(#stroke3_0_123)"/>
+</g>
+<defs>
+<clipPath id="clip0_0_123">
+<rect width="900" height="1200" fill="white"/>
+</clipPath>
+</defs>
+</svg>

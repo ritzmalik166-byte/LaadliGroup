@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25.92" height="36" viewBox="0 0 25.92 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Brand mark | peacock eye" clip-path="url(#clip0_0_132)">
+<mask id="stroke0_0_132" fill="white">
+<path d="M25.92 18C25.92 27.9411 20.1176 36 12.96 36C5.80239 36 0 27.9411 0 18C0 8.05887 5.80239 0 12.96 0C20.1176 0 25.92 8.05887 25.92 18Z"/>
+</mask>
+<ellipse id="Ellipse" cx="12.96" cy="18" rx="12.96" ry="18" stroke-width="2.57143" stroke="#E0A93B" mask="url(#stroke0_0_132)"/>
+<ellipse id="Ellipse_2" cx="12.96" cy="19.5552" rx="8.28" ry="11.52" fill="#9C3D1E"/>
+<ellipse id="Ellipse_3" cx="12.96" cy="20.8512" rx="4.32" ry="6.12" fill="#3A1610"/>
+</g>
+<defs>
+<clipPath id="clip0_0_132">
+<rect width="25.92" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>
