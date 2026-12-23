@@ -26,6 +26,7 @@ export default function Hero() {
   const [state, setState] = useState<"intro" | "open">("intro");
   const [settled, setSettled] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
+  const [muted, setMuted] = useState(false);
 
   const heroRef = useRef<HTMLElement>(null);
   const maskRef = useRef<SVGSVGElement>(null);
@@ -42,9 +43,21 @@ export default function Hero() {
   const playBanner = useCallback(() => {
     const v = videoRef.current;
     if (!v || !visible.current || filmOpenRef.current) return;
-    v.muted = true; // autoplay is only allowed while muted
-    v.play().catch(() => {});
+    if (document.documentElement.classList.contains("is-loading")) return;
+    v.play().catch((error) => {
+      // Some browsers require a tap before they allow the soundtrack.
+      if (error.name !== "NotAllowedError" || v.muted || !visible.current || filmOpenRef.current) return;
+      v.muted = true;
+      v.play().catch(() => {});
+    });
   }, []);
+
+  const toggleMusic = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    if (!video.muted) playBanner();
+  };
 
   const openHero = useCallback(() => {
     if (opened.current) return;
@@ -104,15 +117,14 @@ export default function Hero() {
   useEffect(() => {
     const hero = heroRef.current, v = videoRef.current;
     if (!hero || !v) return;
-    playBanner();
-    v.addEventListener("canplay", playBanner);
+    window.addEventListener(LOADED_EVENT, playBanner);
     const io = new IntersectionObserver(([e]) => {
       visible.current = e.isIntersecting;
       if (e.isIntersecting) playBanner(); else v.pause();
     }, { threshold: 0.05 });
     io.observe(hero);
     return () => {
-      v.removeEventListener("canplay", playBanner);
+      window.removeEventListener(LOADED_EVENT, playBanner);
       io.disconnect();
     };
   }, [playBanner]);
@@ -155,8 +167,7 @@ export default function Hero() {
           ref={videoRef}
           src="/video/hero-banner.mp4"
           poster={img("hero")}
-          autoPlay
-          muted
+          onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
           loop
           playsInline
           preload="auto"
@@ -184,6 +195,15 @@ export default function Hero() {
         )}
 
         <div className="hero__stage">
+          <button type="button" className="hero__music" onClick={toggleMusic}
+            aria-label={muted ? "Play music" : "Mute music"}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              {muted ? <path d="m16 10 5 5m0-5-5 5" /> : <path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />}
+            </svg>
+            {muted ? "Play music" : "Mute music"}
+          </button>
           {/* Opening line */}
           {!settled && (
             <div className="hero__intro" aria-hidden="true">
