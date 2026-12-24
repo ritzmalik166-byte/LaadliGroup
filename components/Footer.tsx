@@ -55,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <p>© 2026 {site.legalName}. All rights reserved.</p>
+          <p>© 2026 {site.legalName}. All rights reserved.<span className="footer__credit">Developed by <a href="https://ritzmediaworld.com" target="_blank" rel="noopener">Ritz Media World</a></span></p>
           <div className="footer__social">
             <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
             <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
