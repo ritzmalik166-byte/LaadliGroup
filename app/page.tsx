@@ -6,7 +6,7 @@ import Connectivity from "@/components/Connectivity";
 import VisitForm from "@/components/VisitForm";
 import Footer from "@/components/Footer";
 import Braj from "@/components/Braj";
-import { advantages, amenities, ethos, icon, img, moreAmenities, photo, site, stats, stories, testimonials, values } from "@/lib/site";
+import { advantages, amenities, ethos, icon, img, laadli, moreAmenities, photo, site, stats, stories, testimonials, values } from "@/lib/site";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -34,8 +34,10 @@ export default function HomePage() {
 
             <div className="story__grid">
               <div className="story__media" data-reveal="zoom">
-                <img className="story__img" src={img("jaali-feather")} width={1024} height={1280} loading="lazy" alt="Sunlight falling through a carved stone jaali, with a peacock feather resting on the sill" />
-                <img className="story__img-small" src={img("boulevard")} width={1536} height={1024} loading="lazy" alt="A tree-lined arrival boulevard at sunrise" />
+                <picture>
+                  <source media="(max-width: 600px)" srcSet={laadli.flute.mobile} width={309} height={305} />
+                  <img className="story__img story__img--flute" src={laadli.flute.src} srcSet={laadli.flute.srcSet} sizes="(max-width: 900px) 92vw, 45vw" width={500} height={640} loading="lazy" alt="A carved white relief of Shri Krishna’s hands playing the flute, with lotuses and a peacock feather" />
+                </picture>
               </div>
               <div className="story__copy">
                 <p className="body body--lg" data-reveal>
@@ -62,7 +64,7 @@ export default function HomePage() {
             {ethos.map((e, i) => (
               <article key={e.eyebrow} className={`split${i % 2 ? " split--flip" : ""}${i === 2 ? " split--arch" : ""}`}>
                 <figure className="split__media">
-                  <div className="split__frame" data-reveal="clip"><img src={photo(e.image)} loading="lazy" alt={e.alt} data-parallax="0.08" /></div>
+                  <div className={`split__frame${e.set ? " split__frame--fit" : ""}`} data-reveal="clip"><img src={e.set?.src ?? photo(e.image)} srcSet={e.set?.srcSet} sizes={e.set ? "(max-width: 900px) 92vw, 440px" : undefined} loading="lazy" alt={e.alt} data-parallax={e.set ? undefined : "0.08"} /></div>
                   <figcaption data-reveal="fade">{e.note}</figcaption>
                 </figure>
                 <div className="split__text">
@@ -127,7 +129,7 @@ export default function HomePage() {
           <div className="amenity-cards">
             {amenities.map((a, i) => (
               <article key={a.title} className={`amenity${i % 3 === 1 ? " amenity--drop" : ""}`} data-reveal="clip">
-                <img src={photo(a.image)} loading="lazy" alt={`${a.title} at a Laadli community`} />
+                <img src={a.set?.src ?? photo(a.image)} srcSet={a.set?.srcSet} sizes={a.set ? "(max-width: 700px) 92vw, 33vw" : undefined} loading="lazy" alt={`${a.title} at a Laadli community`} />
                 <span className="amenity__num">{num(i)}</span>
                 <span className="amenity__plus"><img src={icon("plus")} width={16} height={16} alt="" /></span>
                 <div className="amenity__text"><h3>{a.title}</h3><p>{a.text}</p></div>

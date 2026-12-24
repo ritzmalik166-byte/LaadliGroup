@@ -1,3 +1,11 @@
+const L = (w: number, h: number, suf = "") => `/assets/images/Laadli-Website-Images-Home-Page-${w}-${h}px${suf}.jpg`;
+/** Responsive Laadli artwork sets: src (largest) + srcSet for all devices. */
+export const laadli = {
+  flute: { src: L(500, 640), srcSet: `${L(266, 341)} 266w, ${L(500, 640)} 500w`, mobile: L(309, 305) },
+  gaushala: { src: L(900, 1200, "-2"), srcSet: `${L(600, 800, "-2")} 600w, ${L(720, 960, "-2")} 720w, ${L(900, 1200, "-2")} 900w` },
+  krishna: { src: L(440, 728), srcSet: `${L(347, 573)} 347w, ${L(426, 704)} 426w, ${L(440, 728)} 440w` },
+};
+
 export const site = {
   name: "Laadli Group",
   legalName: "Laadli Infra Private Limited",
@@ -60,7 +68,7 @@ export const projectTiles = [
 
 // Amenities as listed on laadligroup.com.
 export const amenities = [
-  { image: "amenity-gaushala", title: "Gaushala", text: "A shelter for cows, kept in the spirit of seva that Braj has always known." },
+  { image: "amenity-gaushala", set: laadli.gaushala, title: "Gaushala", text: "A shelter for cows, kept in the spirit of seva that Braj has always known." },
   { image: "amenity-meditation", title: "Meditation Center", text: "Quiet, open space set aside for stillness, breath and morning light." },
   { image: "amenity-golf", title: "Mini Golf Course", text: "Rolling greens for an unhurried round, a few steps from home." },
   { image: "amenity-resort", title: "Resort", text: "Leisure and hospitality within the community, for family and guests." },
@@ -125,8 +133,8 @@ export const ethos = [
     text: "Our goal is to develop residences and communities that honour the sanctity of this land while meeting the aspirations of today’s homebuyers — thoughtfully located, well built, and designed to stand the test of time.",
   },
   {
-    eyebrow: "Our philosophy", title: "A home is a", em: "sanctuary.", image: "radha-krishna-kadamba",
-    alt: "Shri Krishna playing the flute with Shri Radha beside him in a sunlit grove", note: "Devotional artwork",
+    eyebrow: "Our philosophy", title: "A home is a", em: "sanctuary.", image: "radha-krishna-kadamba", set: laadli.krishna,
+    alt: "Shri Krishna playing the flute by a lotus pond at night, a calf resting beside him", note: "Devotional artwork",
     lead: "“Where Dreams Come Home” is more than a tagline — it is our commitment.",
     text: "We believe a home is a sanctuary, a place of peace and permanence. Every project is guided by attention to detail, quality of construction, and a deep respect for the devotional spirit of Vrindavan. We build not just for the present, but as a lasting part of this timeless landscape.",
   },
