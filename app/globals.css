@@ -984,3 +984,43 @@ html, body { max-width: 100%; overflow-x: clip; }
   .pj-card { top: calc(76px + var(--n) * 10px); height: calc(100svh - 100px); min-height: 480px; }
   .pj-card__sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; }
 }
+
+/* Drifting peacock feather on the light sections */
+:is(.story, .ethos, .projects, .amenities, .gallery, .voices, .stories, .pp-sec:not(.pp-sec--dark)) { position: relative; isolation: isolate; overflow-x: clip; }
+:is(.story, .ethos, .projects, .amenities, .gallery, .voices, .stories, .pp-sec:not(.pp-sec--dark))::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 12%; right: 3%; width: clamp(110px, 12vw, 200px); aspect-ratio: 1536 / 2117;
+  background: url("/assets/images/peacock-feather.png") center / contain no-repeat;
+  mix-blend-mode: multiply; opacity: .8; filter: sepia(1) saturate(2.2) hue-rotate(-8deg);
+  animation: feather-drift 14s ease-in-out infinite;
+}
+:is(.ethos, .amenities, .stories, .pp-sec:nth-of-type(even))::after { right: auto; left: 3%; animation-duration: 17s; animation-direction: alternate-reverse; }
+@keyframes feather-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  25% { transform: translate(-24px, 40px) rotate(4deg); }
+  50% { transform: translate(10px, 90px) rotate(-3deg); }
+  75% { transform: translate(28px, 36px) rotate(9deg); }
+}
+@media (prefers-reduced-motion: reduce) { :is(.story, .ethos, .projects, .amenities, .gallery, .voices, .stories, .pp-sec)::after { animation: none; } }
+
+/* Smaller feathers scattered across the same light sections */
+:is(.story, .ethos, .projects, .amenities, .gallery, .voices, .stories, .pp-sec:not(.pp-sec--dark))::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("/assets/images/peacock-feather.png"), url("/assets/images/peacock-feather.png"), url("/assets/images/peacock-feather.png"), url("/assets/images/peacock-feather.png");
+  background-repeat: no-repeat;
+  background-size: clamp(56px, 5vw, 90px) auto, clamp(44px, 4vw, 70px) auto, clamp(64px, 6vw, 110px) auto, clamp(40px, 3.6vw, 62px) auto;
+  background-position: 8% 18%, 46% 8%, 88% 78%, 22% 86%;
+  mix-blend-mode: multiply; opacity: .7; filter: sepia(1) saturate(2.2) hue-rotate(-8deg);
+  animation: feathers-float 20s ease-in-out infinite;
+}
+:is(.ethos, .amenities, .stories)::before { background-position: 92% 14%, 60% 90%, 12% 60%, 76% 40%; animation-duration: 24s; }
+@keyframes feathers-float {
+  0%, 100% { background-position: 8% 18%, 46% 8%, 88% 78%, 22% 86%; }
+  50% { background-position: 11% 26%, 43% 15%, 85% 70%, 25% 79%; }
+}
+:is(.ethos, .amenities, .stories)::before { animation-name: feathers-float-b; }
+@keyframes feathers-float-b {
+  0%, 100% { background-position: 92% 14%, 60% 90%, 12% 60%, 76% 40%; }
+  50% { background-position: 89% 22%, 63% 83%, 15% 52%, 73% 47%; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.story, .ethos, .projects, .amenities, .gallery, .voices, .stories, .pp-sec)::before { animation: none; } }
